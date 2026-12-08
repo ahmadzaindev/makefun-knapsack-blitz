@@ -389,8 +389,8 @@ def solve(ws, vs, W, sum_v):
 
 
 def main():
-    in_dir = os.environ.get("KNAP_INPUT_DIR", "/input")
-    out_dir = os.environ.get("KNAP_OUTPUT_DIR", "/output")
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     name = None
     for entry in os.listdir(in_dir):
         if entry.endswith(".in"):

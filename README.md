@@ -63,7 +63,7 @@ cases and against independent reference solvers on medium, adversarial
 ```sh
 mkdir -p in out
 cp <kit>/examples/input/p1-practice.in in/
-KNAP_INPUT_DIR=in KNAP_OUTPUT_DIR=out python3 main.py
+MAKEFUN_INPUT_DIR=in MAKEFUN_OUTPUT_DIR=out python3 main.py
 cat out/p1-practice.out
 ```
 
