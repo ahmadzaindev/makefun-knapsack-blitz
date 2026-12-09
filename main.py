@@ -8,12 +8,16 @@ def cap_dp(pairs, W, sv):
     MASK = (1 << ((W + 1) * L)) - 1
     dp = 0
     km = {}
+    vm = {}
     for w, v in pairs:
         sh = w * L
         k = km.get(w)
         if k is None:
             k = km[w] = MASK ^ ((1 << sh) - 1)
-        cand = ((dp << sh) + v * ONES) & k
+        vo = vm.get(v)
+        if vo is None:
+            vo = vm[v] = v * ONES
+        cand = ((dp << sh) + vo) & k
         m = ((((dp | H) - cand) & H) >> (L - 1)) * LM
         dp = cand ^ ((dp ^ cand) & m)
     return (dp >> (W * L)) & LM
@@ -27,10 +31,14 @@ def val_dp(pairs, W, sv, sw, mw):
     MASK = (1 << ((sv + 1) * L)) - 1
     BIGONES = BIG * ONES
     dp = BIGONES - BIG
+    wm = {}
     for v, w in pairs:
         sh = v * L
         low = (1 << sh) - 1
-        cand = (((dp << sh) + w * ONES) & (MASK ^ low)) | (BIGONES & low)
+        wo = wm.get(w)
+        if wo is None:
+            wo = wm[w] = w * ONES
+        cand = (((dp << sh) + wo) & (MASK ^ low)) | (BIGONES & low)
         m = ((((cand | H) - dp) & H) >> (L - 1)) * LM
         dp = cand ^ ((dp ^ cand) & m)
     ge = (((W * ONES | H) - dp) & H)
